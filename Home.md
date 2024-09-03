@@ -46,6 +46,13 @@
        
 #### 사용법
 
+ **Terraform**
+----
+1. emr-cluster.tf가 있는 디렉토리에서
+> Terraform plan
+
+> Terraform apply
+
 **API**
 ----
 1. 플레이어의 데이터를 생성하는 API를 실행합니다.
