@@ -100,6 +100,11 @@
 
 ### 5.성능 지표
 
+#### Kafka Lag 모니터링 시스템
+이슈 : https://github.com/f-lab-edu/league-of-legends-data-solution/issues/26 <br>
+
+PR : https://github.com/f-lab-edu/league-of-legends-data-solution/issues/26
+
 #### 5분간 100명의 플레이어의 데이터 파이프라인 가동
 
 <h3>Yarn</h3>
