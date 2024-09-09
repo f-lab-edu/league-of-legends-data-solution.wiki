@@ -24,9 +24,11 @@
   - Kafka
   - Docker
 - Terraform v1.9.5
+- Airflow
  
 ### 2. 데이터 아키텍처
-![1 1 0](https://github.com/user-attachments/assets/b08b8f7e-84ef-4c83-810f-fec9672ca298)
+![1 1 0](https://github.com/user-attachments/assets/70e5e21a-3b0f-4e9f-972e-c60ef581bfef)
+
 
 자세한 설명은 [Git Wiki](https://github.com/f-lab-edu/league-of-legends-data-solution/wiki/2.-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8) 참고 해 주세요.
 
@@ -93,6 +95,7 @@
 4. 전처리를 거친 데이터를 통해 다양한 목적으로 재사용 가능합니다.
 5. **비전문적 데이터 소비자도 쉽게 분석된 데이터를 시각적으로 제공하며, 의사결정을 할 수 있도록 지원합니다.**
 6. **Terraform을 사용하여 AWS EMR 클러스터 인프라를 코드로 관리하고 추적합니다.**
+7. *Spark Batch 작업을 Airflow를 통해 스케줄링합니다.*
 
 
 ### 5.성능 지표
