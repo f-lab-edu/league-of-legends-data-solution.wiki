@@ -1,16 +1,16 @@
-### 1. 프로젝트 개요
+# 1. 프로젝트 개요
 <p align="center">
   <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/9eb028de391e65072d06e77f06d0955f66b9fa2c-736x316.png?auto=format&fit=fill&q=80&w=625" alt="Example Image" />
 </p>
 
-#### League-of-legends-data-solution
+## League-of-legends-data-solution
 
-#### 설명
+### 설명
 실시간 게임 속 플레이어의 데이터가 지속적으로 생성되는 환경에서 데이터를 수집, 저장, 변환하고 최종적으로 서빙을 제공합니다. 데이터가 잘 흐를 수 있는 환경을 구성하고 데이터 소비자에게 데이터를 목적에 맞게 사용할 수 있도록 합니다.
 
 자세한 설명은 [Git Wiki](https://github.com/f-lab-edu/league-of-legends-data-solution/wiki/0.-%EB%93%A4%EC%96%B4%EA%B0%80%EB%A9%B0)를 참고 해 주세요.
 
-#### 기술 스택
+### 기술 스택
 - Python 3.11.8
 - API - Java 17.0.12
 - AWS EMR 6.8.0
@@ -26,28 +26,26 @@
 - Terraform v1.9.5
 - Airflow
  
-### 2. 데이터 아키텍처
+# 2. 데이터 아키텍처
 ![1 1 0](https://github.com/user-attachments/assets/70e5e21a-3b0f-4e9f-972e-c60ef581bfef)
 
 
 자세한 설명은 [Git Wiki](https://github.com/f-lab-edu/league-of-legends-data-solution/wiki/2.-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8) 참고 해 주세요.
 
- ### 3. 시작하기
+ # 3. 시작하기
 
- #### 필수조건
- - [ ] AWS EMR을 다음과 같이 구성해야 합니다
-      - [ ] Spark
-      - [ ] Hadoop
-      - [ ] JupyterHub
-      - [ ] Zeppelin
- - [ ] AWS EMR과 S3 권한 설정으로 접근이 가능해야 합니다.
- - [ ] Kafka 클러스터 또는 단일서버가 존재해야 합니다.
- - [ ] AWS Athena가 AWS GLUE를 접근할 수 있도록 AWS EMR 설정을 변경해야 합니다.
- - [ ] Zeppelin 또는 JupyterHub에서 AWS Athena와 연동하기 위해 설정을 변경해야 합니다.
- - [ ] Terraform를 설치합니다(선택항목)
- - [ ] Airflow가 구성되어 있습니다.
+ ## 필수조건
+ - [X] AWS EMR을 다음과 같이 구성해야 합니다
+      - [X] Spark
+      - [X] Hadoop
+      - [X] JupyterHub
+      - [X] Zeppelin
+ - [X] AWS QuickSight와 Athena를 연동합니다.
+ - [X] Kafka 클러스터 또는 단일서버가 존재해야 합니다.
+ - [X] Terraform가 구성되어 있습니다.
+ - [X] Airflow가 구성되어 있습니다.
        
-#### 사용법
+## 사용법
 
  **Terraform**
 ----
