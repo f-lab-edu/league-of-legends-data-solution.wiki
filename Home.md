@@ -115,7 +115,22 @@ PR : https://github.com/f-lab-edu/league-of-legends-data-solution/pull/30
 
 ### 6. 관련 이슈
 
-[트러블 슈팅](https://github.com/f-lab-edu/league-of-legends-data-solution/wiki/3.-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85)의 Release 1.0.0을 읽어주세요.
+## 이슈 및 PR
+- [인프라 코드 관리 및 추적을 위한 Terraform 적용 #21](https://github.com/f-lab-edu/league-of-legends-data-solution/issues/21)
+  - [Feat: IaC 도구인 Terraform으로 AWS EMR 클러스터를 코드로 선언 #23](https://github.com/f-lab-edu/league-of-legends-data-solution/pull/23)
+
+- [SQL 엔진을 Trino -> AWS Athena로 변경합니다. #22](https://github.com/f-lab-edu/league-of-legends-data-solution/issues/22)
+
+- [AWS QuickSight 연결 #20](https://github.com/f-lab-edu/league-of-legends-data-solution/issues/20)
+
+- [Kafka 성능 및 안전성 문제 #26](https://github.com/f-lab-edu/league-of-legends-data-solution/issues/26)
+  - [feat: Kafka Lag 모니터링 시스템 구축 #30](https://github.com/f-lab-edu/league-of-legends-data-solution/pull/30)
+
+- [스파크 배치 어플리케이션 개발 #24](https://github.com/f-lab-edu/league-of-legends-data-solution/issues/24)
+  - [feat: Spark Batch용 어플리케이션 추가 #27](https://github.com/f-lab-edu/league-of-legends-data-solution/pull/27)
+
+- [Airflow를 사용 해 스파크 배치 어플리케이션 스케줄링 #25](https://github.com/f-lab-edu/league-of-legends-data-solution/issues/25)
+  - [feat: Airflow Batch 스케줄링 추가 #28](https://github.com/f-lab-edu/league-of-legends-data-solution/pull/28)
 
 #### 출처
 league of legend_logo : https://www.leagueoflegends.com/en-us/
