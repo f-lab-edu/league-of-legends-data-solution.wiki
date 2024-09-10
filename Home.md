@@ -6,9 +6,9 @@
 #### League-of-legends-data-solution
 
 #### 설명
-실시간으로 게임속 플레이어의 데이터가 생성되는 상황에서 데이터를 수집, 저장, 변환, 서빙을 제공합니다. 데이터가 잘 흐를수 있는 환경을 구성하고 데이터 소비자에게 비지니스 목적에 맞게 데이터를 사용할 수 있도록 합니다.
+실시간 게임 속 플레이어의 데이터가 지속적으로 생성되는 환경에서 데이터를 수집, 저장, 변환하고 최종적으로 서빙을 제공합니다. 데이터가 잘 흐를 수 있는 환경을 구성하고 데이터 소비자에게 데이터를 목적에 맞게 사용할 수 있도록 합니다.
 
-자세한 설명은 [Git Wik](https://github.com/f-lab-edu/league-of-legends-data-solution/wiki/0.-%EB%93%A4%EC%96%B4%EA%B0%80%EB%A9%B0)를 참고 해 주세요.
+자세한 설명은 [Git Wiki](https://github.com/f-lab-edu/league-of-legends-data-solution/wiki/0.-%EB%93%A4%EC%96%B4%EA%B0%80%EB%A9%B0)를 참고 해 주세요.
 
 #### 기술 스택
 - Python 3.11.8
@@ -45,6 +45,7 @@
  - [ ] AWS Athena가 AWS GLUE를 접근할 수 있도록 AWS EMR 설정을 변경해야 합니다.
  - [ ] Zeppelin 또는 JupyterHub에서 AWS Athena와 연동하기 위해 설정을 변경해야 합니다.
  - [ ] Terraform를 설치합니다(선택항목)
+ - [ ] Airflow가 구성되어 있습니다.
        
 #### 사용법
 
@@ -95,17 +96,16 @@
 4. 전처리를 거친 데이터를 통해 다양한 목적으로 재사용 가능합니다.
 5. **비전문적 데이터 소비자도 쉽게 분석된 데이터를 시각적으로 제공하며, 의사결정을 할 수 있도록 지원합니다.**
 6. **Terraform을 사용하여 AWS EMR 클러스터 인프라를 코드로 관리하고 추적합니다.**
-7. *Spark Batch 작업을 Airflow를 통해 스케줄링합니다.*
+7. **Spark Batch 작업을 Airflow로 워커 플로워를 관리합니다.**
 
 
 ### 5.성능 지표
 
-#### Kafka Lag 모니터링 시스템
-이슈 : https://github.com/f-lab-edu/league-of-legends-data-solution/issues/26 <br>
-
-PR : https://github.com/f-lab-edu/league-of-legends-data-solution/pull/30
-
-#### 5분간 100명의 플레이어의 데이터 파이프라인 가동
+##### 플레이어가 100명일 때
+![모니터링_시스템_100명](https://github.com/user-attachments/assets/4dc6a621-b757-4026-8439-fb8ec5302472)### 
+| Message in per second| Message in per minute | Lag by Consumer Group |Message consume per minute|
+| ------------- | ------------- |------------|-----------|
+| 10~ 11.6  | 500 ~  657 | 5 ~ 23| 580 ~ 667|
 
 <h3>Yarn</h3>
 리소스 매니저는 스파크 어플리케이션에게 7G의 메모리와 vCPU 2개를 할당하였고 약 5분간 3,178개의 데이터를 수집하고 총 5개의 배치를 생성했습니다.
@@ -113,7 +113,25 @@ PR : https://github.com/f-lab-edu/league-of-legends-data-solution/pull/30
 이로써 100명을 기준으로 Yarn 클러스터는 안정적으로 스트리밍을 유지하고 있습니다.
 
 
-### 6. 관련 이슈
+
+##### 플레이어가 500명일 때
+![모니터링_시스템_100명](https://github.com/user-attachments/assets/4dc6a621-b757-4026-8439-fb8ec5302472)
+| Message in per second| Message in per minute | Lag by Consumer Group |Message consume per minute|
+| ------------- | ------------- |------------|-----------|
+| 25 ~ 30  | 1.5k ~ 1.7k | 30 ~ 48 | 1.64k|
+
+<h3>Yarn</h3>
+Yarn은 해당 어플리케이션의 모든 리소스를 할당했습니다. 하나의 클러스터에서 하나의 어플리케이션이 모든 자원을 할당 받는 상황은 좋지 않은 상황이라고 판단하고 있습니다. 할당된 자원을 온전히 사용하고 있는지 확인하고, 잘 사용하고 있다면 새로운 노드를 추가하거나, 온전히 사용하지 않는다면 리소스를 제한하는 방식의 유연한 운영 방식이 필요하다고 생각합니다. <br>
+
+관련 PR : https://github.com/f-lab-edu/league-of-legends-data-solution/pull/30
+
+### 6. 스케줄링
+![airflow_후](https://github.com/user-attachments/assets/300935e1-8bf8-4f0f-bf13-52243c792e86)
+
+_Dag를 실행 하는 logical_date를 기준으로 데이터를 Silver Layer와 Gold Layer의 Batch 처리를 수행합니다._
+
+
+### 6. 변경 사항
 
 ## 이슈 및 PR
 - [인프라 코드 관리 및 추적을 위한 Terraform 적용 #21](https://github.com/f-lab-edu/league-of-legends-data-solution/issues/21)
