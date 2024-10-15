@@ -5,10 +5,13 @@
 
 ## League-of-legends-data-solution
 
-### 프로젝트 설
-실시간 게임 속 플레이어의 데이터가 지속적으로 생성되는 환경에서 데이터를 수집, 저장, 변환하고 최종적으로 서빙을 제공합니다. 데이터가 잘 흐를 수 있는 환경을 구성하고 데이터 소비자에게 데이터를 목적에 맞게 사용할 수 있도록 합니다.
+### 프로젝트 설명
 
-자세한 설명은 [Git Wiki](https://github.com/f-lab-edu/league-of-legends-data-solution/wiki/0.-%EB%93%A4%EC%96%B4%EA%B0%80%EB%A9%B0)를 참고 해 주세요.
+League of Legends와 같은 인기 게임을 운영할 수 있도록 데이터 비즈니스 목적에 맞춘 데이터 솔루션을 제공합니다. 
+
+이 솔루션의 주요 목표는 데이터를 분석하여 유의미한 인사이트를 도출하고, 게임 내 밸런스를 유지하며 패치를 효율적으로 진행하는 것입니다. 또한, 불법 프로그램을 구별할 수 있는 이상 탐지 모델을 지속적으로 학습시켜 정확도를 향상시키는 데 집중하고 있습니다.
+
+실시간으로 진행되는 수많은 게임 속 플레이어 데이터가 지속적으로 생성되며, 이를 수집, 저장, 변환하고 최종적으로 서빙하는 "데이터 엔지니어링 수명 주기"를 통해 데이터의 가치가 극대화됩니다. 이러한 데이터 솔루션은 게임의 품질 향상뿐만 아니라, 플레이어 경험을 개선하는 데에도 중요한 역할을 합니다.
 
 ### 기술 스택
 
@@ -36,10 +39,111 @@
 # 2. 데이터 아키텍처
 ![전체_아키텍처](https://github.com/user-attachments/assets/7c574f98-c18d-4dda-aa5a-b54f62968a45)
 
+위 데이터 아키텍처는 크게 가지 주요 역할을 수행합니다.
+
+1. Data Engineering Lifecycle : 데이터의 수집, 저장, 처리, 제공을 관리하여 데이터의 가치를 제공합니다.
+2. Kafka Lag Monitoring : Kafka Lag의 상태를 지속적으로 모니터링하고, Kafka Cluster의 상태를 유추할 수 있도록 합니다.
+3. Data Discovery Platform : 사용자가 데이터를 탐색하고 이해할 수 있도록 지원합니다.
+
+## 2.1 Data Engineering Lifecycle
+
+### 데이터 생성
+![image](https://github.com/user-attachments/assets/8a5d4f9e-4bb3-4bec-b518-423cc1b6a2ed)
+
+플레이어 로그를 생성하는 API는 데이터가 생성되는 원본 출처입니다.
+
+플레이어는 위와 같은 필드를 포함하고 있습니다.
+
+레코드당 약 400 Byte 크기를 가지고 있으며, 각 레코드는 Kafka Topic으로 메세지로 전송됩니다.
+
+### 데이터 수집 및 처리 저장 또는 ETL
+
+![image](https://github.com/user-attachments/assets/2538b2d1-9eee-463c-ac00-02f839c2c73f)
+
+Spark는 Spark Streaming을 통해 Kafka 특정 Topic으로 들어오는 데이터를 스트림 처리를 합니다.
+
+여기서 Lambda Architecture와 같이 Streaming Layer와 Batch Layer로 나눠서 운영합니다.
+
+Streaming Layer부터 보겠습니다.
+
+![image](https://github.com/user-attachments/assets/e87f5012-2168-4750-b4b2-dbb079b3a5f0)
+
+Streaming Layer의 역할은 원본 데이터를 최대한 보존하는 것입니다. 
+
+"최대한"이라는 표현을 사용한 이유는, 개인 식별 정보(PII)는 법적으로 저장할 수 없기 때문입니다. 만약 저장을 하게 되면 법적 문제가 발생할 수 있으므로, PII 정보는 익명화 또는 가명화 과정을 거친 후에 저장합니다.
+
+또한 이상 탐지 모델을 적용 해 발생 된 플레이어의 로그가 정상적인 움직임과 비정상적인 움직임을 구별 해 불법 프로그램을 사용하는 "의심" 사용자를 예측을 수행합니다.
+
+그렇기 떄문에 원본 데이터와 수집 데이터의 데이터 구조는 다음과 같이 다르게 구성되어 있습니다.
+
+좌 : 원본 데이터 우 : 수집 데이터
+
+![image](https://github.com/user-attachments/assets/224e3a07-6870-47bd-a499-8d156cd98e01)
+
+IP는 삭제하고, 계정 이름은 SHA-256 해시 알고리즘을 적용 해 가명화를 진행했습니다. 또한 모델의 의심 사용자를 예측하는 prediction 필드가 추가되었습니다.
+
+해당 로그를 다음과 같은 테이블로 구성합니다.
+
+![image](https://github.com/user-attachments/assets/a97b72de-9bc4-408d-a558-0b7f1f2e63a8)
+
+playerlogs는 처리 된 수집 데이터를 저장하는 테이블이고 invalid_data는 데이터 유효성 검사에 실패한 데이터가 저장되는 테이블 입니다.
+
+두가지 모두 Table Format은 Delta Lake이며 create_room_date를 기준으로 Partitions 합니다. 이 과정은 모두 Bronze Layer에 속합니다.
+
+테이블은 AWS Glue를 통해 관리됩니다.
+
+----
+
+다음 Batch Layer를 보겠습니다.
+
+![image](https://github.com/user-attachments/assets/b7428264-73ab-4e88-9506-df4a5413b431)
+
+총 3가지의 역할을 수행합니다.
+
+1. Silver Layer
+2. Gold Layer
+3. ML Pipeline
+
+먼저, Silver Layer의 역할은 Bronze Layer의 데이터를 조인 및 전처리를 통해 분석 및 학습에 사용 할 수 있는 데이터를 저장합니다.
+
+![image](https://github.com/user-attachments/assets/df4fb946-fd25-4500-99d2-3e3b4b5c25e3)
+
+분석용 테이블과 학습용 테이블로 구성됩니다. 데이터 분석가 또는 데이터 과학자는 이 데이터를 통해 분석 및 인사이트를 도출하고 새로운 테이블을 생성하거나 학습에 대한 여러 케이스를 사용 할 수 있도록 합니다.
+
+다음은 Gold Layer로, 역할은 최종적으로 분석에 사용 될 데이터를 저장합니다.
+
+![image](https://github.com/user-attachments/assets/b1786002-cfc2-4b4b-ac3a-ed324fc850a7)
+
+분석에 사용 될 정보를 테이블로 저장하고 관리합니다.
+
+다음은 ML Pipeline입니다.
+
+![image](https://github.com/user-attachments/assets/8b4eed38-0872-4057-95f0-e5304263b0f5)
+
+학습 테이블로 데이터를 읽고, K-Means 클러스터링으로 이상 탐지를 분류합니다. 학습이 완료 된 모델은 저장 후 추후에 사용할 수 있도록 합니다.
+
+그 후 Streaming Layer와 동일하게 테이블을 AWS Glue로 관리합니다.
+
+Streaming Layer와 다르게 Batch Layer는 Airflow로 스케줄링 해 효율적으로 운영을 지원하고 있습니다.
+
+Silve Layer와 Gold Layer는 하루를 기준으로 실행이 되고, ML Pipeline은 한달을 기준으로 실행됩니다.
+
+## 데이터 서빙
+
+![image](https://github.com/user-attachments/assets/6435b9ae-b409-425d-98f4-4e4d08a861ca)
+
+데이터 처리가 완료 된 데이터를 활용할 수 있도록 데이터 생산자가 선호하는 노트북 환경 두가지를 제공 해 생산성과 효율성을 향상시켰습니다.
+
+데이터 분석가 또는 데이터 과학자 그외는 선호하는 노트북 환경을 사용 할 수 있습니다
+
+또한 코드에 익숙하지 않는 비전문적인 그룹, 즉 C-Level 또는 소비자들에게 클릭으로 손 쉬운 시각화를 지원 할 수 있도록 AWS QucikSight를 사용 해 지원하고 있습니다.
+
+![퀵사이트](https://github.com/user-attachments/assets/c8af881c-8e39-4bd5-8e4a-2a55f92301d8)
+
 
 # 3. 시작하기
 
- ## 필수조건
+ ## 조건
  - [X] AWS EMR을 최소 다음과 같이 구성해야 합니다
       - [X] Spark
       - [X] Hadoop
@@ -47,10 +151,12 @@
       - [X] Zeppelin
  - [X] AWS QuickSight와 Athena 서비스를 이용합니다.
  - [X] Kafka 클러스터 또는 단일서버가 존재해야 합니다.
- - [X] Terraform로 코드 인프라로 관리 합니다.
+ - [ ] Terraform로 코드 인프라로 관리 합니다.
  - [X] Airflow가 구성되어 있습니다.
- - [X] Kafka Lag Monitering을 구축합니다.
- - [X] Data Hub를 사용합니다.
+ - [ ] Kafka Lag Monitering을 구축합니다.
+ - [ ] Data Hub를 사용합니다.
+
+체크 항목은 필수 조건을 의미합니다.
        
 ## 사용
 
