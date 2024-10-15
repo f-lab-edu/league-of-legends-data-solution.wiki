@@ -140,6 +140,9 @@ Silve Layer와 Gold Layer는 하루를 기준으로 실행이 되고, ML Pipelin
 
 ![퀵사이트](https://github.com/user-attachments/assets/c8af881c-8e39-4bd5-8e4a-2a55f92301d8)
 
+## Kafka Lag Monitoring
+
+## Data Discovery Platform
 
 # 3. 시작하기
 
