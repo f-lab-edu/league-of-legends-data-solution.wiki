@@ -5,7 +5,7 @@
 
 ## League-of-legends-data-solution
 
-### 설명
+### 프로젝트 설
 실시간 게임 속 플레이어의 데이터가 지속적으로 생성되는 환경에서 데이터를 수집, 저장, 변환하고 최종적으로 서빙을 제공합니다. 데이터가 잘 흐를 수 있는 환경을 구성하고 데이터 소비자에게 데이터를 목적에 맞게 사용할 수 있도록 합니다.
 
 자세한 설명은 [Git Wiki](https://github.com/f-lab-edu/league-of-legends-data-solution/wiki/0.-%EB%93%A4%EC%96%B4%EA%B0%80%EB%A9%B0)를 참고 해 주세요.
