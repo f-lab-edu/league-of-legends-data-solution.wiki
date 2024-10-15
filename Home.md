@@ -11,23 +11,30 @@
 자세한 설명은 [Git Wiki](https://github.com/f-lab-edu/league-of-legends-data-solution/wiki/0.-%EB%93%A4%EC%96%B4%EA%B0%80%EB%A9%B0)를 참고 해 주세요.
 
 ### 기술 스택
-- Python 3.11.8
-- API - Java 17.0.12
-- AWS EMR 6.8.0
-  - SPARK 3.3.0
-  - HADOOP 3.2.1
-  - TRINO 388
-  - JUPYTERHUB 1.4.1
-  - ZEPPELIN 0.10.1
-- AWS GLUE 
-- Kafka Cluster
-  - Kafka
-  - Docker
-- Terraform v1.9.5
-- Airflow
+
+#### AWS Clolud Service
+  - AWS S3
+  - AWS Athena
+  - AWS EMR
+  - AWS Glue
+  - AWS QuickSight
+
+#### Data Processing Tools
+- Apache Kafka
+- Apache Spark
+- Apache Airflow
+- Prometheus
+- Grafana
+- Zeppelin
+- Jupyter Hub
+- Data Hub
+
+#### Programming Languages
+- Python
+- Java  - Player Log API
  
 # 2. 데이터 아키텍처
-![1 1 0](https://github.com/user-attachments/assets/70e5e21a-3b0f-4e9f-972e-c60ef581bfef)
+![전체_아키텍처](https://github.com/user-attachments/assets/7c574f98-c18d-4dda-aa5a-b54f62968a45)
 
 
 자세한 설명은 [Git Wiki](https://github.com/f-lab-edu/league-of-legends-data-solution/wiki/2.-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8) 참고 해 주세요.
