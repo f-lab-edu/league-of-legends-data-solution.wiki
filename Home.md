@@ -37,22 +37,22 @@
 ![전체_아키텍처](https://github.com/user-attachments/assets/7c574f98-c18d-4dda-aa5a-b54f62968a45)
 
 
-자세한 설명은 [Git Wiki](https://github.com/f-lab-edu/league-of-legends-data-solution/wiki/2.-%EB%8D%B0%EC%9D%B4%ED%84%B0-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8) 참고 해 주세요.
-
- # 3. 시작하기
+# 3. 시작하기
 
  ## 필수조건
- - [X] AWS EMR을 다음과 같이 구성해야 합니다
+ - [X] AWS EMR을 최소 다음과 같이 구성해야 합니다
       - [X] Spark
       - [X] Hadoop
       - [X] JupyterHub
       - [X] Zeppelin
- - [X] AWS QuickSight와 Athena를 연동합니다.
+ - [X] AWS QuickSight와 Athena 서비스를 이용합니다.
  - [X] Kafka 클러스터 또는 단일서버가 존재해야 합니다.
- - [X] Terraform가 구성되어 있습니다.
+ - [X] Terraform로 코드 인프라로 관리 합니다.
  - [X] Airflow가 구성되어 있습니다.
+ - [X] Kafka Lag Monitering을 구축합니다.
+ - [X] Data Hub를 사용합니다.
        
-## 사용법
+## 사용
 
  **Terraform**
 ----
@@ -138,22 +138,10 @@ _Dag를 실행 하는 logical_date를 기준으로 데이터를 Silver Layer와 
 
 ### 6. 변경 사항
 
-## 이슈 및 PR
-- [인프라 코드 관리 및 추적을 위한 Terraform 적용 #21](https://github.com/f-lab-edu/league-of-legends-data-solution/issues/21)
-  - [Feat: IaC 도구인 Terraform으로 AWS EMR 클러스터를 코드로 선언 #23](https://github.com/f-lab-edu/league-of-legends-data-solution/pull/23)
-
-- [SQL 엔진을 Trino -> AWS Athena로 변경합니다. #22](https://github.com/f-lab-edu/league-of-legends-data-solution/issues/22)
-
-- [AWS QuickSight 연결 #20](https://github.com/f-lab-edu/league-of-legends-data-solution/issues/20)
-
-- [Kafka 성능 및 안전성 문제 #26](https://github.com/f-lab-edu/league-of-legends-data-solution/issues/26)
-  - [feat: Kafka Lag 모니터링 시스템 구축 #30](https://github.com/f-lab-edu/league-of-legends-data-solution/pull/30)
-
-- [스파크 배치 어플리케이션 개발 #24](https://github.com/f-lab-edu/league-of-legends-data-solution/issues/24)
-  - [feat: Spark Batch용 어플리케이션 추가 #27](https://github.com/f-lab-edu/league-of-legends-data-solution/pull/27)
-
-- [Airflow를 사용 해 스파크 배치 어플리케이션 스케줄링 #25](https://github.com/f-lab-edu/league-of-legends-data-solution/issues/25)
-  - [feat: Airflow Batch 스케줄링 추가 #28](https://github.com/f-lab-edu/league-of-legends-data-solution/pull/28)
+- [1.3.0](https://github.com/orgs/f-lab-edu/projects/284)
+- [1.2.0](https://github.com/orgs/f-lab-edu/projects/270)
+- [1.1.0](https://github.com/orgs/f-lab-edu/projects/263)
+- [1.0.0](https://github.com/orgs/f-lab-edu/projects/249)
 
 #### 출처
 league of legend_logo : https://www.leagueoflegends.com/en-us/
