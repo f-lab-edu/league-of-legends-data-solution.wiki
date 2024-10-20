@@ -56,6 +56,8 @@ League of Legends와 같은 인기 게임을 운영할 수 있도록 데이터 �
 
 레코드당 약 400 Byte 크기를 가지고 있으며, 각 레코드는 Kafka Topic으로 메세지로 전송됩니다.
 
+동시 접속 플레이어는 1000 ~ 2000명을 유지하고, 일일 데이터 수집량은 약 1,300,000건의 데이터를 수집합니다. 
+
 ### 데이터 수집 및 처리 저장 또는 ETL
 
 ![image](https://github.com/user-attachments/assets/2538b2d1-9eee-463c-ac00-02f839c2c73f)
