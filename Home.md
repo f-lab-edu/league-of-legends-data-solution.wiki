@@ -5,7 +5,7 @@
 
 ## League-of-legends-data-solution
 
-### 프로젝트 설명
+### 1.1 프로젝트 설명
 
 League of Legends와 같은 인기 게임을 운영할 수 있도록 데이터 비즈니스 목적에 맞춘 데이터 솔루션을 제공합니다. 
 
@@ -13,7 +13,7 @@ League of Legends와 같은 인기 게임을 운영할 수 있도록 데이터 �
 
 실시간으로 진행되는 수많은 게임 속 플레이어 데이터가 지속적으로 생성되며, 이를 수집, 저장, 변환하고 최종적으로 서빙하는 "데이터 엔지니어링 수명 주기"를 통해 데이터의 가치가 극대화됩니다. 이러한 데이터 솔루션은 게임의 품질 향상뿐만 아니라, 플레이어 경험을 개선하는 데에도 중요한 역할을 합니다.
 
-### 기술 스택
+### 1.2 기술 스택
 
 #### AWS Clolud Service
   - AWS S3
@@ -36,7 +36,7 @@ League of Legends와 같은 인기 게임을 운영할 수 있도록 데이터 �
 - Python
 - Java  - Player Log API
  
-# 2. 데이터 아키텍처
+# 2.데이터 아키텍처
 ![전체_아키텍처](https://github.com/user-attachments/assets/7c574f98-c18d-4dda-aa5a-b54f62968a45)
 
 위 데이터 아키텍처는 크게 가지 주요 역할을 수행합니다.
@@ -47,7 +47,7 @@ League of Legends와 같은 인기 게임을 운영할 수 있도록 데이터 �
 
 ## 2.1 Data Engineering Lifecycle
 
-### 데이터 생성
+### 2.1.1 데이터 생성
 ![image](https://github.com/user-attachments/assets/8a5d4f9e-4bb3-4bec-b518-423cc1b6a2ed)
 
 플레이어 로그를 생성하는 API는 데이터가 생성되는 원본 출처입니다.
@@ -58,7 +58,7 @@ League of Legends와 같은 인기 게임을 운영할 수 있도록 데이터 �
 
 동시 접속 플레이어는 1000 ~ 2000명을 유지하고, 일일 데이터 수집량은 약 1,300,000건의 데이터를 수집합니다. 
 
-### 데이터 수집 및 처리 저장 또는 ETL
+### 2.1.2 데이터 수집 및 처리 저장 또는 ETL
 
 ![image](https://github.com/user-attachments/assets/2538b2d1-9eee-463c-ac00-02f839c2c73f)
 
@@ -130,7 +130,7 @@ Streaming Layer와 다르게 Batch Layer는 Airflow로 스케줄링 해 효율�
 
 Silve Layer와 Gold Layer는 하루를 기준으로 실행이 되고, ML Pipeline은 한달을 기준으로 실행됩니다.
 
-## 데이터 서빙
+## 2.2 데이터 서빙
 
 ![image](https://github.com/user-attachments/assets/6435b9ae-b409-425d-98f4-4e4d08a861ca)
 
@@ -142,7 +142,7 @@ Silve Layer와 Gold Layer는 하루를 기준으로 실행이 되고, ML Pipelin
 
 <img src="https://github.com/user-attachments/assets/c8af881c-8e39-4bd5-8e4a-2a55f92301d8" alt="퀵사이트" width="700"/>
 
-## Kafka Lag Monitoring
+## 2.3 Kafka Lag Monitoring
 
 Kafka Lag는 운영 단계에서 중요한 지표로 사용됩니다.
 
@@ -175,7 +175,11 @@ Lag를 통해, 해당 토픽에 대한 파이프라인과 연계되어 있는 �
 
 PR: https://github.com/f-lab-edu/league-of-legends-data-solution/pull/30#issue-2512331053
 
-## Data Hub (DDP:Data Discovery Platform)
+## 2.4 Data Hub (DDP:Data Discovery Platform)
+
+DataHub는 오픈 소스 메타데이터 관리 플랫폼으로, 다양한 데이터 소스에 대한 메타데이터를 중앙에서 관리하고, 이를 통해 데이터 발견, 계보 추적, 거버넌스 등의 기능을 제공합니다.
+
+이를 통해 데이터 자산의 중앙 관리, 탐색이 용이하고, 계보 추적, 데이터 거버넌스 기능을 제공하여 조직 내 데이터 이해도를 높이는데 큰 도움을 줍니다.
 
 ### 메인화면
 <img src="https://github.com/user-attachments/assets/6e0f6604-aec5-406b-b124-cc4770f55b26" alt="메인" width="500"/>
@@ -186,71 +190,20 @@ PR: https://github.com/f-lab-edu/league-of-legends-data-solution/pull/30#issue-2
 ### 테이블
 <img src="https://github.com/user-attachments/assets/dcde7c04-2721-4892-a83b-48313655f4c3" alt="화면2" width="700"/>
 
-# 3. 시작하기
-
- ## 조건
- - [X] AWS EMR을 최소 다음과 같이 구성해야 합니다
-      - [X] Spark
-      - [X] Hadoop
-      - [X] JupyterHub
-      - [X] Zeppelin
- - [X] AWS QuickSight와 Athena 서비스를 이용합니다.
- - [X] Kafka 클러스터 또는 단일서버가 존재해야 합니다.
- - [ ] Terraform로 코드 인프라로 관리 합니다.
- - [X] Airflow가 구성되어 있습니다.
- - [ ] Kafka Lag Monitering을 구축합니다.
- - [ ] Data Hub를 사용합니다.
-
-체크 항목은 필수 조건을 의미합니다.
-       
-## 사용
-
- **Terraform**
-----
-1. emr-cluster.tf가 있는 디렉토리에서
-> Terraform plan
-
-> Terraform apply
-
-**API**
-----
-1. 플레이어의 데이터를 생성하는 API를 실행합니다.
-  > java -jar .\LoL_PlyerEventGenertor-1.0-SNAPSHOT.jar Player IP:Port
-
-**Player** - 플레이어의 수를 지정합니다. <br>
-**IP:Port** - Kafka Broker의 IP와 Port
-
-**Kafka**
-----
-1. Kafka Topic을 생성합니다.
-> kafka-topics --create --topic TOPIC --bootstrap-server KAFKA_IP:PORT
-
-2. Kafka Topic에 데이터가 들어오는 지 확인합니다.
-> kafka-console-consumer --topic TOPIC --bootstrap-server KAFKA_IP:PORT
-
-**AWS EMR 프라이머리에서**
-----
-
-> spark-submit  \
---master yarn \
---deploy-mode cluster \
---conf spark.kafka.bootstrap.servers="IP:Port" \
---conf spark.kafka.topic="Topic" \ <br>
---packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.3.0,org.apache.spark:spark-streaming-kafka-0-10_2.12:3.3.0 \ 
-./spark_streaming_kafka_to_s3.py
-
-1. API를 실행합니다.
-2. Kafka로 플레이어의 데이터가 전송되는지 확인합니다.
-3.  AWS EMR에서 spark_streaming_kafka_to_s3.py를 제출합니다.
-
-
-
-### 6. 변경 사항
+# 3.변경 사항
 
 - [1.3.0](https://github.com/orgs/f-lab-edu/projects/284)
 - [1.2.0](https://github.com/orgs/f-lab-edu/projects/270)
 - [1.1.0](https://github.com/orgs/f-lab-edu/projects/263)
 - [1.0.0](https://github.com/orgs/f-lab-edu/projects/249)
 
-#### 출처
+# 4.마치며
+
+### 4.1 Keep
+
+### 4.2 Problem
+
+### 4.3 Try
+
+# 출처
 league of legend_logo : https://www.leagueoflegends.com/en-us/
