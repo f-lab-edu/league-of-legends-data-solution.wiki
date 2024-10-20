@@ -169,6 +169,9 @@ Lag를 통해, 해당 토픽에 대한 파이프라인과 연계되어 있는 �
 | ------------- | ------------- |------------|-----------|
 | 25 ~ 30  | 1.5k ~ 1.7k | 30 ~ 48 | 1.64k|
 
+이슈 : https://github.com/f-lab-edu/league-of-legends-data-solution/issues/26
+
+PR: https://github.com/f-lab-edu/league-of-legends-data-solution/pull/30#issue-2512331053
 
 ## Data Hub (DDP:Data Discovery Platform)
 
