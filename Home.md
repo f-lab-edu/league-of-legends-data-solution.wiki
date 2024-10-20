@@ -146,6 +146,15 @@ Kafka Lag는 운영 단계에서 중요한 지표로 사용됩니다.
 
 Lag를 통해, 해당 토픽에 대한 파이프라인과 연계되어 있는 프로듀서와 컨슈머 상태를 유추할 수 있습니다.
 
+![image](https://github.com/user-attachments/assets/985a50c8-9cf7-487d-b9de-9817c838b4b3)
+
+모니터링 시스템을 구축하기 위해 다음과 같이 설계 및 구현했습니다.
+
+1. Kafka exporter은 클러스터의 상태, 파티션 처리량, 레플리케이션의 상태 등 다양한 메트릭을 수집합니다.
+2. Prometheus는 Kafka exporter가 수집하는 메트릭을 스크레이핑 방식으로 주기적으로 데이터를 가져옵니다.
+3. Grafana는 Prometheus에 저장된 데이터를 기반으로 그래프와 대시보드를 생성하고 최종적으로 Kafka 클러스터의 상태를 모니터링합니다.
+
+### 사용자가 100명일 때
 <img src="https://github.com/user-attachments/assets/4dc6a621-b757-4026-8439-fb8ec5302472" alt="모니터링_시스템_100명" width="700"/>
 
 | Message in per second| Message in per minute | Lag by Consumer Group |Message consume per minute|
@@ -153,6 +162,7 @@ Lag를 통해, 해당 토픽에 대한 파이프라인과 연계되어 있는 �
 | 10~ 11.6  | 500 ~  657 | 5 ~ 23| 580 ~ 667|
 
 
+### 사용자가 500명 일 때
 <img src="https://github.com/user-attachments/assets/4337195c-b62e-4608-acdb-4bed3a5728ed" alt="모니터링_시스템_500명" width="700"/>
 
 | Message in per second| Message in per minute | Lag by Consumer Group |Message consume per minute|
@@ -228,48 +238,6 @@ Lag를 통해, 해당 토픽에 대한 파이프라인과 연계되어 있는 �
 2. Kafka로 플레이어의 데이터가 전송되는지 확인합니다.
 3.  AWS EMR에서 spark_streaming_kafka_to_s3.py를 제출합니다.
 
-
-### 4. 결과
-
-1. 개인 식별 정보(PII)와 같은 데이터를 저장하지 않습니다. 개인 정보를 저장하면 [개인 정보 보호법](https://casenote.kr/%EB%B2%95%EB%A0%B9/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4_%EB%B3%B4%ED%98%B8%EB%B2%95/%EC%A0%9C24%EC%A1%B0) 법률 위반문제가 발생할 수 있습니다. 계정명과 IP 정보는 PII 중 민감하지 않는 PII에 속하지만 분석 및 학습에 사용하지 않는다면 위험성을 감수하면서 저장할 이유는 없다고 판단했습니다.
-2. 데이터 소비자가 SQL과 Python 중 선택할 수 있는 환경을 제공합니다. 이로써 데이터 소비자는 적합한 환경을 기반으로 분석하거나 모델을 개발할 수 있습니다.
-3. OLAP인 AWS Athena를 활용해 쿼리를 통해 대용량의 데이터를 가져올 수 있습니다.
-4. 전처리를 거친 데이터를 통해 다양한 목적으로 재사용 가능합니다.
-5. **비전문적 데이터 소비자도 쉽게 분석된 데이터를 시각적으로 제공하며, 의사결정을 할 수 있도록 지원합니다.**
-6. **Terraform을 사용하여 AWS EMR 클러스터 인프라를 코드로 관리하고 추적합니다.**
-7. **Spark Batch 작업을 Airflow로 워커 플로워를 관리합니다.**
-
-
-### 5.성능 지표
-
-##### 플레이어가 100명일 때
-![모니터링_시스템_100명](https://github.com/user-attachments/assets/4dc6a621-b757-4026-8439-fb8ec5302472)### 
-| Message in per second| Message in per minute | Lag by Consumer Group |Message consume per minute|
-| ------------- | ------------- |------------|-----------|
-| 10~ 11.6  | 500 ~  657 | 5 ~ 23| 580 ~ 667|
-
-<h3>Yarn</h3>
-리소스 매니저는 스파크 어플리케이션에게 7G의 메모리와 vCPU 2개를 할당하였고 약 5분간 3,178개의 데이터를 수집하고 총 5개의 배치를 생성했습니다.
-각 배치의 평균 시간은 0.78ms로 처리하고 있으며 Batch Duration은 실행 초기를 제외하면 안정적으로 1,095~2,190ms를 유지하고 있습니다.
-이로써 100명을 기준으로 Yarn 클러스터는 안정적으로 스트리밍을 유지하고 있습니다.
-
-
-
-##### 플레이어가 500명일 때
-![모니터링_시스템_100명](https://github.com/user-attachments/assets/4dc6a621-b757-4026-8439-fb8ec5302472)
-| Message in per second| Message in per minute | Lag by Consumer Group |Message consume per minute|
-| ------------- | ------------- |------------|-----------|
-| 25 ~ 30  | 1.5k ~ 1.7k | 30 ~ 48 | 1.64k|
-
-<h3>Yarn</h3>
-Yarn은 해당 어플리케이션의 모든 리소스를 할당했습니다. 하나의 클러스터에서 하나의 어플리케이션이 모든 자원을 할당 받는 상황은 좋지 않은 상황이라고 판단하고 있습니다. 할당된 자원을 온전히 사용하고 있는지 확인하고, 잘 사용하고 있다면 새로운 노드를 추가하거나, 온전히 사용하지 않는다면 리소스를 제한하는 방식의 유연한 운영 방식이 필요하다고 생각합니다. <br>
-
-관련 PR : https://github.com/f-lab-edu/league-of-legends-data-solution/pull/30
-
-### 6. 스케줄링
-![airflow_후](https://github.com/user-attachments/assets/300935e1-8bf8-4f0f-bf13-52243c792e86)
-
-_Dag를 실행 하는 logical_date를 기준으로 데이터를 Silver Layer와 Gold Layer의 Batch 처리를 수행합니다._
 
 
 ### 6. 변경 사항
