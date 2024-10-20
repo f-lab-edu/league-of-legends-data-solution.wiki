@@ -128,7 +128,20 @@ playerlogs는 처리 된 수집 데이터를 저장하는 테이블이고 invali
 
 Streaming Layer와 다르게 Batch Layer는 Airflow로 스케줄링 해 효율적으로 운영을 지원하고 있습니다.
 
-Silve Layer와 Gold Layer는 하루를 기준으로 실행이 되고, ML Pipeline은 한달을 기준으로 실행됩니다.
+**Airflow**
+
+![dag1](https://github.com/user-attachments/assets/bcb48ff3-8738-4ab4-bfbe-0771b75f0b81)
+![dag2](https://github.com/user-attachments/assets/0a7aca50-d09c-454f-af79-ec9b95b9a424)
+
+SparkBatch-Scheduling은 하루를 기준으로 실행이 되고, ML Pipeline은 한달을 기준으로 실행됩니다.
+
+다음과 Task흐름을 가지고 있습니다.
+
+**SparkBatch-Scheduling**
+![Case1_5](https://github.com/user-attachments/assets/2e3b5ace-f7d0-4801-ab79-a68194b52544)
+
+**ML-Pipeline**
+![image](https://github.com/user-attachments/assets/1b91fee1-6dc1-4f82-8040-11d889c0f950)
 
 ## 2.2 데이터 서빙
 
