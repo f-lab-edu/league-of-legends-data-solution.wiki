@@ -52,7 +52,7 @@ League of Legends와 같은 인기 게임을 운영할 수 있도록 데이터 �
 
 플레이어 로그를 생성하는 API는 데이터가 생성되는 원본 출처입니다.
 
-플레이어는 위와 같은 필드를 포함하고 있습니다.
+플레이어는 위와 같은 13가지의 필드를 포함하고 있습니다.
 
 레코드당 약 400 Byte 크기를 가지고 있으며, 각 레코드는 Kafka Topic으로 메세지로 전송됩니다.
 
@@ -138,11 +138,38 @@ Silve Layer와 Gold Layer는 하루를 기준으로 실행이 되고, ML Pipelin
 
 또한 코드에 익숙하지 않는 비전문적인 그룹, 즉 C-Level 또는 소비자들에게 클릭으로 손 쉬운 시각화를 지원 할 수 있도록 AWS QucikSight를 사용 해 지원하고 있습니다.
 
-![퀵사이트](https://github.com/user-attachments/assets/c8af881c-8e39-4bd5-8e4a-2a55f92301d8)
+<img src="https://github.com/user-attachments/assets/c8af881c-8e39-4bd5-8e4a-2a55f92301d8" alt="퀵사이트" width="700"/>
 
 ## Kafka Lag Monitoring
 
-## Data Discovery Platform
+Kafka Lag는 운영 단계에서 중요한 지표로 사용됩니다.
+
+Lag를 통해, 해당 토픽에 대한 파이프라인과 연계되어 있는 프로듀서와 컨슈머 상태를 유추할 수 있습니다.
+
+<img src="https://github.com/user-attachments/assets/4dc6a621-b757-4026-8439-fb8ec5302472" alt="모니터링_시스템_100명" width="700"/>
+
+| Message in per second| Message in per minute | Lag by Consumer Group |Message consume per minute|
+| ------------- | ------------- |------------|-----------|
+| 10~ 11.6  | 500 ~  657 | 5 ~ 23| 580 ~ 667|
+
+
+<img src="https://github.com/user-attachments/assets/4337195c-b62e-4608-acdb-4bed3a5728ed" alt="모니터링_시스템_500명" width="700"/>
+
+| Message in per second| Message in per minute | Lag by Consumer Group |Message consume per minute|
+| ------------- | ------------- |------------|-----------|
+| 25 ~ 30  | 1.5k ~ 1.7k | 30 ~ 48 | 1.64k|
+
+
+## Data Hub (DDP:Data Discovery Platform)
+
+### 메인화면
+<img src="https://github.com/user-attachments/assets/6e0f6604-aec5-406b-b124-cc4770f55b26" alt="메인" width="500"/>
+
+
+### DB
+<img src="https://github.com/user-attachments/assets/bacb1a4c-58e7-44ac-be36-16ccd8badcd2" alt="화면1" width="700"/>
+### 테이블
+<img src="https://github.com/user-attachments/assets/dcde7c04-2721-4892-a83b-48313655f4c3" alt="화면2" width="700"/>
 
 # 3. 시작하기
 
