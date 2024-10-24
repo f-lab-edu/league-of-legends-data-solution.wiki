@@ -210,13 +210,34 @@ DataHub는 오픈 소스 메타데이터 관리 플랫폼으로, 다양한 데�
 - [1.1.0](https://github.com/orgs/f-lab-edu/projects/263)
 - [1.0.0](https://github.com/orgs/f-lab-edu/projects/249)
 
-# 4.마치며
+# 4. KPT 회고
 
 ### 4.1 Keep
 
+1. 스파크 어플리케이션 마다 리소스 최적화를 진행 한 점
+2. 문제를 인지하고, 이를 개선했던 시스템을 구축한 점
+3. ML 파이프라인을 운영한 점
+
+
 ### 4.2 Problem
 
+1. PlayerLogGenerator API 속 Kafka Producer를 통해 직접적으로 토픽으로 전송했던 점
+해당 토픽으로 직접적으로 메세지를 전송 시킬 경우, 네트워크가 불안정해져서 일정 시간동안 전송되지 않는 상황이 발생할 수 도 있음
+
+2. Delta Lake를 도입했을 때 근거가 빈약하고, 정확한 작동 방식에 대해 몰랐던 점
+단순히 Delta Lake를 도입했던 이유는 Data Lake에 단순히 ACID가 필요해서 적용함
+
+3. Data Hub의 lineage 추적을 하지 못했던 점
+Data Hub를 도입한 이유 중 하나인 데이터의 대한 또는 테이블의 대한 lineage 추적을 하지 못해서 아쉬움
+
 ### 4.3 Try
+
+P1. 다음과 같은 상황이 발생했을 때, 직접적으로 토픽에 메세지 전송을 하지 않고, 로그 컬렉션을 통해 10초를 기준으로 생성된 로그를 토픽에 전송하는 방식으로 변경
+로그 컬렉션을 도입함으로써, 에러 헨들링 또는 일정 시간을 주기로 지정해서 안정적으로 보내도록 함
+
+P2. 자세히 Delta Lake에 대해 원리와 동작 방식을 이해하고, 근거를 정확하게 정의하도록 함
+
+P3. lineage 추적을 하지 못한 원인을 지속적으로 검색하고, 스파크 소스 코드를 통일하여 다음 프로젝트 때 필수로 적용
 
 # 출처
 league of legend_logo : https://www.leagueoflegends.com/en-us/
